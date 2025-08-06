@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-white rounded-2xl shadow p-8 mt-8">
+  <h2 class="text-xl font-semibold mb-4">Juntar PDFs</h2>
+
+  {% if error %}
+    <div class="mb-4 rounded border border-red-200 bg-red-50 p-3 text-red-700">
+      {{ error }}
+    </div>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data" class="space-y-4">
+    <div>
+      <label class="block text-sm font-medium mb-1">Arquivos PDF</label>
+      <input type="file" name="files" multiple accept=".pdf"
+             class="w-full p-2 border rounded" required>
+      <p class="text-xs text-gray-500 mt-1">Selecione dois ou mais arquivos PDF para juntar.</p>
+    </div>
+
+    <button type="submit"
+            class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
+      Juntar e Baixar
+    </button>
+  </form>
+</div>
+{% endblock %}

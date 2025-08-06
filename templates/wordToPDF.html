@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-white rounded-2xl shadow p-8 mt-8">
+  <h2 class="text-xl font-semibold mb-4">Word → PDF</h2>
+  <form method="post" enctype="multipart/form-data" class="space-y-4">
+    <input type="file" name="files" multiple accept=".doc,.docx"
+           class="w-full p-2 border rounded" required>
+    <button type="submit"
+            class="bg-emerald-600 text-white px-4 py-2 rounded hover:bg-emerald-700">
+      Enviar e Converter
+    </button>
+  </form>
+  <p class="text-sm text-gray-600 mt-4">Envie 1 ou vários .doc/.docx. Se enviar vários, o sistema converte cada um e junta em um PDF único.</p>
+  {% if error %}<p class="text-red-600 mt-4">{{ error }}</p>{% endif %}
+</div>
+{% endblock %}

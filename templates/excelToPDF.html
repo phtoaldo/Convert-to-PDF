@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-white rounded-2xl shadow p-8 mt-8">
+  <h2 class="text-xl font-semibold mb-4">Excel → PDF</h2>
+
+  {% if error %}
+    <div class="mb-4 rounded border border-red-200 bg-red-50 p-3 text-red-700">
+      {{ error }}
+    </div>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data" class="space-y-4">
+    <div>
+      <label class="block text-sm font-medium mb-1">Arquivos Excel (.xls/.xlsx)</label>
+      <input type="file" name="files" multiple accept=".xls,.xlsx"
+             class="w-full p-2 border rounded" required>
+      <p class="text-xs text-gray-500 mt-1">Você pode enviar vários arquivos; eles serão convertidos e, se houver mais de um, mesclados em um PDF único.</p>
+    </div>
+
+    <button type="submit"
+            class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">
+      Enviar e Converter
+    </button>
+  </form>
+
+  <p class="text-sm text-gray-600 mt-4">
+    Tamanho máximo: 100 MB por envio. Formatos aceitos: .xls, .xlsx.
+  </p>
+</div>
+{% endblock %}

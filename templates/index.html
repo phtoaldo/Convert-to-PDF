@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ferramentas PDF</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .card{transition:transform .12s ease, box-shadow .12s ease;}
+    .card:hover{transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,0,0,.08)}
+    .badge{font-size:.7rem}
+  </style>
+</head>
+<body class="bg-[#faf7f5] min-h-screen">
+  <header class="bg-white/80 backdrop-blur sticky top-0 z-10 border-b">
+    <div class="mx-auto max-w-7xl px-4 py-3 flex items-center justify-between">
+      <h1 class="text-xl font-semibold">Ferramentas de PDF</h1>
+      <nav class="text-sm text-gray-600">
+        <!-- Ajuste os hrefs conforme seu app -->
+        <a href="/" class="hover:underline">Início</a>
+        <span class="mx-2">•</span>
+        <a href="/pptToPDF" class="hover:underline">PowerPoint → PDF</a>
+        <span class="mx-2">•</span>
+        <a href="/wordToPDF" class="hover:underline">Word → PDF</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-8">
+    <div class="mb-6">
+      <h2 class="text-2xl font-bold">Escolha uma ferramenta</h2>
+      <p class="text-gray-600 mt-1">Envie seus arquivos e processe diretamente no navegador.</p>
+    </div>
+
+    <!-- GRID -->
+    <section class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <!-- Juntar PDF (placeholder) -->
+      <a href="mergePDF" class="card block rounded-xl border bg-white p-5">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-red-100 flex items-center justify-center">🔗</div>
+          <div>
+            <h3 class="font-semibold">Juntar PDF</h3>
+            <p class="text-sm text-gray-600">Mescle vários PDFs em um só.</p>
+            <span class="inline-block mt-2 px-2 py-0.5 rounded badge bg-blue-100 text-blue-600">Ativo</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Word para PDF (IMPLEMENTS /word) -->
+      <a href="/wordToPDF" class="card block rounded-xl border bg-white p-5">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-blue-100 flex items-center justify-center">W</div>
+          <div>
+            <h3 class="font-semibold">Word para PDF</h3>
+            <p class="text-sm text-gray-600">Converta DOC/DOCX para PDF (junta se vários).</p>
+            <span class="inline-block mt-2 px-2 py-0.5 rounded badge bg-blue-50 text-blue-700">Ativo</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- PowerPoint para PDF (IMPLEMENTS /ppt) -->
+      <a href="/pptToPDF" class="card block rounded-xl border bg-white p-5">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-orange-100 flex items-center justify-center">P</div>
+          <div>
+            <h3 class="font-semibold">PowerPoint para PDF</h3>
+            <p class="text-sm text-gray-600">Converta PPT/PPTX (junta se vários).</p>
+            <span class="inline-block mt-2 px-2 py-0.5 rounded badge bg-blue-50 text-blue-700">Ativo</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Excel para PDF (placeholder) -->
+      <a href="/excelToPDF" class="card block rounded-xl border bg-white p-5">
+      <div class="flex items-start gap-3">
+        <div class="w-9 h-9 rounded-lg bg-green-100 flex items-center justify-center">X</div>
+          <div>
+            <h3 class="font-semibold">Excel para PDF</h3>
+            <p class="text-sm text-gray-600">Ajuste colunas e orientação.</p>
+            <span class="inline-block mt-2 px-2 py-0.5 rounded badge bg-blue-50 text-blue-700">Ativo</span>
+          </div>
+        </div>
+      </a>
+
+
+      <!-- Dividir PDF (placeholder) -->
+      <a href="#" class="card block rounded-xl border bg-white p-5">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-rose-100 flex items-center justify-center">✂️</div>
+          <div>
+            <h3 class="font-semibold">Dividir PDF</h3>
+            <p class="text-sm text-gray-600">Separe páginas específicas.</p>
+            <span class="inline-block mt-2 px-2 py-0.5 rounded badge bg-gray-100 text-gray-600">Em breve</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Comprimir PDF (placeholder) -->
+      <a href="#" class="card block rounded-xl border bg-white p-5">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-green-100 flex items-center justify-center">🗜️</div>
+          <div>
+            <h3 class="font-semibold">Comprimir PDF</h3>
+            <p class="text-sm text-gray-600">Reduza o tamanho mantendo a qualidade.</p>
+            <span class="inline-block mt-2 px-2 py-0.5 rounded badge bg-gray-100 text-gray-600">Em breve</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- PDF para Word (placeholder) -->
+      <a href="#" class="card block rounded-xl border bg-white p-5">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-blue-100 flex items-center justify-center">W</div>
+          <div>
+            <h3 class="font-semibold">PDF para Word</h3>
+            <p class="text-sm text-gray-600">Converta PDF em DOCX editável.</p>
+            <span class="inline-block mt-2 px-2 py-0.5 rounded badge bg-gray-100 text-gray-600">Em breve</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- PDF para PowerPoint (placeholder) -->
+      <a href="#" class="card block rounded-xl border bg-white p-5">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-orange-100 flex items-center justify-center">P</div>
+          <div>
+            <h3 class="font-semibold">PDF para PowerPoint</h3>
+            <p class="text-sm text-gray-600">Exporte slides a partir do PDF.</p>
+            <span class="inline-block mt-2 px-2 py-0.5 rounded badge bg-gray-100 text-gray-600">Em breve</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- PDF para Excel (placeholder) -->
+      <a href="#" class="card block rounded-xl border bg-white p-5">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-emerald-100 flex items-center justify-center">X</div>
+          <div>
+            <h3 class="font-semibold">PDF para Excel</h3>
+            <p class="text-sm text-gray-600">Extraia tabelas para planilhas.</p>
+            <span class="inline-block mt-2 px-2 py-0.5 rounded badge bg-gray-100 text-gray-600">Em breve</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Editar PDF (placeholder) -->
+      <a href="#" class="card block rounded-xl border bg-white p-5">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-fuchsia-100 flex items-center justify-center">✏️</div>
+          <div>
+            <h3 class="font-semibold">Editar PDF</h3>
+            <p class="text-sm text-gray-600">Adicionar texto, imagens e formas.</p>
+            <span class="inline-block mt-2 px-2 py-0.5 rounded badge bg-gray-100 text-gray-600">Em breve</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- PDF para JPG (placeholder) -->
+      <a href="#" class="card block rounded-xl border bg-white p-5">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-yellow-100 flex items-center justify-center">🖼️</div>
+          <div>
+            <h3 class="font-semibold">PDF para JPG</h3>
+            <p class="text-sm text-gray-600">Extraia imagens por página.</p>
+            <span class="inline-block mt-2 px-2 py-0.5 rounded badge bg-gray-100 text-gray-600">Em breve</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- JPG para PDF (placeholder) -->
+      <a href="/jpgToPDF" class="card block rounded-xl border bg-white p-5">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-amber-100 flex items-center justify-center">JPG</div>
+        <div>
+      <h3 class="font-semibold">JPG para PDF</h3>
+      <p class="text-sm text-gray-600">Converta imagens em PDF.</p>
+      <span class="inline-block mt-2 px-2 py-0.5 rounded badge bg-blue-50 text-blue-700">Ativo</span>
+          </div>
+        </div>
+      </a>
+
+
+      <!-- Assinar PDF (placeholder) -->
+      <a href="#" class="card block rounded-xl border bg-white p-5">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-indigo-100 flex items-center justify-center">🖊️</div>
+          <div>
+            <h3 class="font-semibold">Assinar PDF</h3>
+            <p class="text-sm text-gray-600">Assine digitalmente seus PDFs.</p>
+            <span class="inline-block mt-2 px-2 py-0.5 rounded badge bg-gray-100 text-gray-600">Em breve</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Marca d'água (placeholder) -->
+      <a href="#" class="card block rounded-xl border bg-white p-5">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-purple-100 flex items-center justify-center">💧</div>
+          <div>
+            <h3 class="font-semibold">Marca d’água</h3>
+            <p class="text-sm text-gray-600">Insira texto ou imagem sobre o PDF.</p>
+            <span class="inline-block mt-2 px-2 py-0.5 rounded badge bg-gray-100 text-gray-600">Em breve</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Rodar PDF (placeholder) -->
+      <a href="#" class="card block rounded-xl border bg-white p-5">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-pink-100 flex items-center justify-center">↻</div>
+          <div>
+            <h3 class="font-semibold">Rodar PDF</h3>
+            <p class="text-sm text-gray-600">Gire páginas do seu PDF.</p>
+            <span class="inline-block mt-2 px-2 py-0.5 rounded badge bg-gray-100 text-gray-600">Em breve</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- HTML para PDF (placeholder) -->
+      <a href="#" class="card block rounded-xl border bg-white p-5">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-lime-100 flex items-center justify-center">HTML</div>
+          <div>
+            <h3 class="font-semibold">HTML para PDF</h3>
+            <p class="text-sm text-gray-600">Converta páginas web em PDF.</p>
+            <span class="inline-block mt-2 px-2 py-0.5 rounded badge bg-gray-100 text-gray-600">Em breve</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Desbloquear PDF (placeholder) -->
+      <a href="#" class="card block rounded-xl border bg-white p-5">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-sky-100 flex items-center justify-center">🔓</div>
+          <div>
+            <h3 class="font-semibold">Desbloquear PDF</h3>
+            <p class="text-sm text-gray-600">Remova senha (onde permitido).</p>
+            <span class="inline-block mt-2 px-2 py-0.5 rounded badge bg-gray-100 text-gray-600">Em breve</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Proteger PDF (placeholder) -->
+      <a href="#" class="card block rounded-xl border bg-white p-5">
+        <div class="flex items-start gap-3">
+          <div class="w-9 h-9 rounded-lg bg-slate-100 flex items-center justify-center">🔒</div>
+          <div>
+            <h3 class="font-semibold">Proteger PDF</h3>
+            <p class="text-sm text-gray-600">Defina senha no documento.</p>
+            <span class="inline-block mt-2 px-2 py-0.5 rounded badge bg-gray-100 text-gray-600">Em breve</span>
+          </div>
+        </div>
+      </a>
+    </section>
+
+    <p class="text-xs text-gray-500 mt-8">
+      Dica: os cards “Ativo” já apontam para as rotas do seu servidor Flask (<code>/ppt</code> e <code>/word</code>).
+    </p>
+  </main>
+</body>
+</html>
